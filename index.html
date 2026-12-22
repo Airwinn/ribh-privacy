@@ -18,26 +18,25 @@
 <body>
   <p><a href="fr.html">Français</a></p>
   <h1>Privacy Policy</h1>
-  <p class="date">Last updated: November 24, 2026</p>
+  <p class="date">Last updated: January 2027 (draft for version 1.2.0: put the day it goes live)</p>
 
   <h2>1. Overview</h2>
-  <p>Ribh ("the app"), published by Anas Youala (individual seller, brand Apogee Labs), is an inventory and profit tracking app for online sellers. This policy explains what the app and our servers do with your data. It covers the Ribh apps for iPhone and for Android, up to and including version 1.1.5. Where a version or the two apps differ, we say so (for example, some notes below are about Android version 1.1.1 only). The voice log and the photo studio, described in section 7, are new in version 1.1.5 of the iPhone and Android apps.</p>
-  <p>We do not sell your data. The app shows no ads and includes no ad network SDK. On iPhone, Firebase Analytics is the version that could read Apple's advertising identifier, but the app does not ask for tracking permission, so it cannot read it. We do use outside services for sign-in, cloud storage, analytics, crash reports, purchases, AI features, email, voice and photo features. Each one is named below with what it receives and why.</p>
+  <p>Ribh ("the app"), published by Anas Youala (individual seller, brand Apogee Labs), is an inventory and profit tracking app for online sellers. This policy explains what the app and our servers do with your data. It covers the Ribh apps for iPhone and for Android, up to and including version 1.2.0. Where the two apps differ, we say so. If you use an older version, update it: some older versions asked fewer questions before using Google Gemini (section 7).</p>
+  <p>We do not sell your data. The app shows no ads and includes no ad network SDK. We do not track you across other companies' apps and websites. On iPhone the app never asks for Apple's tracking permission, so it cannot read the advertising identifier. We do use outside services for sign-in, cloud storage, analytics, crash reports, purchases, AI features, email, voice and photo features. Each one is named below with what it receives and why.</p>
   <p>This policy is about the app. It does not describe the ribh.ma website in detail.</p>
 
   <h2>2. Data on your device</h2>
   <p>Your items, sales, orders, expenses, credit records and customer details are saved in a database on your phone. Product photos you take or pick stay on your phone and are not uploaded by cloud sync. (Photos you send to an AI feature are covered in section 7.) Evening profit reminders are scheduled on your phone itself. We do not use a push notification service. On iPhone, your answers in the Plan Advisor quiz are not saved or sent.</p>
   <p>This data stays on your phone until you uninstall the app. Deleting your account does not erase it from the phone.</p>
-  <p>Your phone's own backup (for example iCloud on iPhone or Google backup on Android) may also copy the app's data, depending on your phone settings. Android version 1.1.1 does not exclude anything from Android backup. Later Android versions still include the shop database (which holds the analytics install ID from section 5) but exclude the device-record ID from section 3 and the saved sign-in session.</p>
+  <p>Your phone's own backup (for example iCloud on iPhone or Google backup on Android) may also copy the app's data, depending on your phone settings. The Android backup includes the shop database (which holds the analytics install ID from section 5) but not the device-record ID from section 3 and the saved sign-in session.</p>
 
   <h2>3. Account and cloud sync</h2>
   <p>You can try the app without an account. After you save your first product, sale or order, the app asks you to sign in or create an account. You can tap "Not now" once. From your third saved record on, the app asks again without a "Not now" option, so you should expect to need an account to keep adding records. It also asks before a purchase, a restore, an export or sync (and on iPhone, before you open the Invite screen or redeem a code).</p>
   <p>Sign-in options:</p>
   <ul>
     <li><strong>Email.</strong> A one-time code, or email and password, with confirmation and password reset emails. Your email address is stored by Supabase, our sign-in and database provider. Passwords are stored by Supabase as hashes.</li>
-    <li><strong>Google sign-in.</strong> Offered on Android, not on iPhone. Google's account chooser runs on your phone and gives Supabase a sign-in token. Supabase then stores your Google email address, name and profile picture link.</li>
-    <li><strong>Phone number.</strong> Android version 1.1.1 shows a phone number option. It is switched off on our server and does not work today. If it were switched on, your phone number would be stored with your account.</li>
-    <li>Sign in with Apple is not offered.</li>
+    <li><strong>Google sign-in</strong>, on iPhone and on Android. Google's account chooser runs on your phone and gives Supabase a sign-in token. Supabase then stores your Google email address, name and profile picture link.</li>
+    <li><strong>Sign in with Apple</strong>, on iPhone. Apple gives Supabase a sign-in token with your Apple email address, or the private relay address if you choose "Hide My Email", and an identifier for your account. The Apple sheet can also show your name: the app does not read it, send it or store it. We keep a token from Apple on our server for one purpose: to cancel Ribh's access to your Apple account when you delete your Ribh account.</li>
   </ul>
   <p>Supabase also keeps session tokens, sign-in times, and the IP address and device or browser details (user agent) of each sign-in session. These are removed when your account is deleted. We keep a profile record for each account: email address, plan and plan expiry, whether the plan is billed by Apple, Google or on the web, the product bought, app language, your shop and your role in it.</p>
   <p>At first launch, both apps try to create an account with no email, just a random ID, when there is no session. At the time of this update our server refuses this, so cloud sync starts after you sign in with an account. If we ever allow it, your data would be backed up under that random ID before you add an email.</p>
@@ -45,23 +44,23 @@
   <ul>
     <li>items (name, SKU, barcode, notes, buying price, amount paid, shipping-in cost, purchase date, stock, supplier and category), variants (with any price you set) and purchase batches;</li>
     <li>sales (item, quantity, sale price, cost, date) and expenses (labels, amounts, dates, categories);</li>
-    <li>orders, including customer name, phone and city, notes, courier, cash-on-delivery amount, fees, status dates, order lines and payments;</li>
+    <li>orders, including customer name, phone and city, notes, courier, cash-on-delivery amount, fees, status dates, order lines and payments (method, amount, date and the reference you type);</li>
     <li>customers who owe you money (name, phone) and the credit entries (amount, note);</li>
     <li>suppliers (name, phone, notes), couriers (fees) and categories;</li>
-    <li>your shop name, your team, the app language, and the ID of the account that created each record.</li>
+    <li>your shop name, its country and its currency, your team, the app language, and the ID of the account that created each record.</li>
   </ul>
   <p>The app also keeps a device record for each signed-in phone: a random device ID, the device name (for example "Samsung Galaxy A14" or an iPhone model code), the platform, the time it was last seen, and whether it was revoked. It is updated each time you open the app and is used to apply your plan's device limit.</p>
   <p>When you delete a record in the app, it is marked as deleted on our server and the row stays there until your account is deleted.</p>
 
   <h2>4. Team members and invites</h2>
-  <p>A shop owner or manager can invite people by email and give them a role (owner, manager or staff). We store the invited email address and the role. Supabase creates a sign-in account for that address, and an invitation email is sent through our email provider (section 10). At the time of this update, the person is added to the shop right away. We may change this so that the person has to accept the invitation in the app first. Team members can see shop data according to their role, and the records they add carry their account ID.</p>
+  <p>A shop owner or manager can invite people by email and give them a role (owner, manager or staff). We store the invited email address and the role. Supabase creates a sign-in account for that address, and an invitation email is sent through our email provider (section 10). The person joins the shop only after accepting the invitation in the app. We keep the invitation until it is accepted, refused or cancelled. Team members can see shop data according to their role, and the records they add carry their account ID. Our server also keeps an activity log for each shop: who changed an order, a payment, a sale, a product, a cash count or the team, with the person's email address, name and role, the time and the amount. The owner and the managers can read it, depending on the plan. It is deleted with the shop.</p>
 
   <h2>5. Analytics and crash reports</h2>
   <p>These run for every user, signed in or not, on every plan. There is no consent screen and no setting in the app to turn them off.</p>
   <ul>
-    <li><strong>Our own events table (Supabase, Frankfurt).</strong> Each install makes a random install ID. The app sends it with an event name, small values such as counts and labels (for example onboarding step, payment method, number of order lines, what triggered a sign-in request, notification permission yes or no), the app version, the platform and the time. Events include app open, onboarding steps, first product, first sale, products and orders added, orders delivered, quick sales, paywall shown and dismissed, purchase button taps, account requests, trial start, help screens opened, and a return on day 1 and day 7. This table does not hold your account ID, email, product names, prices or customer details. Our server receives your IP address with each request, as any server does, but it is not stored in that table. We use this to understand how sellers use the app and to measure our own campaigns.</li>
+    <li><strong>Our own events table (Supabase, Frankfurt).</strong> Each install makes a random install ID. The app sends it with an event name, small values such as counts and labels (for example onboarding step, payment method, number of order lines, what triggered a sign-in request, notification permission yes or no), the app version, the platform and the time. Events include app open, onboarding steps, first product, first sale, products and orders added, orders delivered, quick sales, use of voice, scan and AI photos, paywall shown and dismissed, purchase button taps and how each purchase attempt ends, account requests, trial start, help screens opened, and a return on day 1 and day 7. This table does not hold your account ID, email, product names, prices or customer details. Our server receives your IP address with each request, as any server does, but it is not stored in that table. We use this to understand how sellers use the app and to measure our own campaigns.</li>
     <li><strong>Campaign tags.</strong> At first launch the app may record which campaign, source or link brought you: on Android from the Google Play install referrer, on iPhone from the link that opened the app. If there is none, it records a label such as "organic".</li>
-    <li><strong>Google Firebase Analytics.</strong> Both apps include it. Many of the events above are also passed to it, with the same kind of small values (counts and labels). From version 1.1.4 (and so in 1.1.5) the business events it receives carry counts only: when you add a product, the quantity; when you restock, the quantity added; when you create an order, the number of lines and the payment method; when an order is delivered, no values; and the sign-in method when you sign up or log in. They do not include product names, prices, cash-on-delivery amounts, courier names, customer names or phone numbers, and the app does not send your email or account ID with them. From version 1.1.8 it also receives which screen you open and when you switch tab, which entry form (add a product, an order, an expense, a sale, an ad spend, a restock, a quick sale, a courier, the voice log) you open, save or leave without saving, which empty screens you see, and when the plan screen opens and closes without a purchase. These carry only fixed screen and form names and a plan label (pro, expert or none): never a name, a price, an amount, an ID or anything you type. Note about iPhone 1.1.3 and Android 1.1.1: those older builds may still send product names, prices, cash-on-delivery amounts and courier names in these events. We have not confirmed whether Firebase collects all of this on every phone. It may also collect standard information on its own, such as an app instance ID, device model, operating system and app version, language and approximate country.</li>
+    <li><strong>Google Firebase Analytics.</strong> Both apps include it. Many of the events above are also passed to it, with the same kind of small values (counts and labels). The business events it receives carry counts only: when you add a product, the quantity; when you restock, the quantity added; when you create an order, the number of lines and the payment method; when an order is delivered, no values; and the sign-in method when you sign up or log in. They do not include product names, prices, cash-on-delivery amounts, courier names, customer names or phone numbers, and the app does not send your email or account ID with them. It also receives which screen you open and when you switch tab, which entry form (add a product, an order, an expense, a sale, an ad spend, a restock, a quick sale, a courier, the voice log) you open, save or leave without saving, which empty screens you see, and when the plan screen opens and closes without a purchase. These carry only fixed screen and form names and a plan label (pro, expert or none): never a name, a price, an amount, an ID or anything you type. It may also collect standard information on its own, such as an app instance ID, device model, operating system and app version, language and approximate country.</li>
     <li><strong>Sentry (crash reports).</strong> When the app crashes or hits an error, it sends a report to Sentry's German (EU) servers: the error type and message, the technical trace, the app version, operating system, device model, language and device state, and session start and end to count crash-free use. The app does not attach your email or account ID. Error messages can occasionally include a short piece of text the app was handling, for example from a file you import. Sentry may also give each install a random identifier. Sentry receives the IP address of the request, as any server does, and we have not confirmed whether it keeps it.</li>
   </ul>
   <p>On Android we remove the advertising ID permission from the app. On iPhone the app does not show Apple's tracking permission prompt.</p>
@@ -73,18 +72,30 @@
   <p>If you buy a plan on the ribh.ma website, the order is handled by Paddle, which is the merchant of record and reseller for web payments. Paddle receives your name, email address, country and payment details, and handles the payment, invoices and refunds itself under its own privacy policy (https://www.paddle.com/legal/privacy). Ribh does not receive or store your card or payment details. We keep your Paddle customer and subscription IDs on your profile.</p>
 
   <h2>7. AI features</h2>
-  <p>The app has several AI features: the voice log, the photo studio, the help chat, a daily tip, Ask Ribh, reading a pasted customer message, reading a chat screenshot, reading a product photo or delivery photos to add stock, and matching the column names of a CSV file. Which ones you can use depends on your plan. The app sends your request to our server (Supabase Edge Functions), which sends it on to Google Gemini. We keep the Gemini key on the server.</p>
+  <p>The app has several AI features: the voice log, the photo studio, the help chat, a daily tip, Ask Doro, reading a pasted customer message, reading a chat screenshot, reading a product photo or delivery photos to add stock, and matching the column names of a CSV file. Which ones you can use depends on your plan. The app sends your request to our server (Supabase Edge Functions), which sends it on to Google Gemini. We keep the Gemini key on the server.</p>
   <p>What is sent:</p>
   <ul>
     <li>Help chat: the question you type and your language.</li>
-    <li>Daily tip: a summary of your shop (profit for the month, number of sales, top earning item, biggest cost, low stock items and counts). The app requests it automatically when a Pro or Expert user opens the dashboard.</li>
-    <li>Ask Ribh: the same summary plus the name, units sold, units left, profit and cost of every item, the total your customers owe you, and the question you type.</li>
+    <li>Daily tip: a summary of your shop (profit for the month, number of sales, top earning item, biggest cost, low stock items and counts). For Pro and Expert users the app requests it when the home screen opens, once you have agreed (see "Before we send" below).</li>
+    <li>Ask Doro: the same summary plus the name, units sold, units left, profit and cost of every item, the totals your customers and your couriers owe you, and the question you type.</li>
     <li>Pasted message: the text you paste, up to 8,000 characters.</li>
     <li>Chat screenshot, product photo, delivery photos (up to 3): the image itself.</li>
     <li>Voice log and photo studio: see the two sections below.</li>
+    <li>With each request: the language of the app, the country and the currency of your shop, so that the answer fits.</li>
     <li>CSV import and courier reconciliation: the column header names, not the rows.</li>
   </ul>
-  <h3>Voice log (version 1.1.5)</h3>
+  <h3 id="before">Before we send</h3>
+  <p>The app asks for your agreement, and names Google Gemini, before the first time it sends each of these:</p>
+  <ul>
+    <li>a photo or a screenshot: product photo, delivery photos, chat screenshot, photo studio;</li>
+    <li>your voice;</li>
+    <li>a customer's message that you paste into an order;</li>
+    <li>your shop's figures: Ask Doro and the daily tip.</li>
+  </ul>
+  <p>If you refuse, nothing is sent and the rest of the app works. It remembers a yes, unless you clear the box "Don't show this again". A yes to one of the four is not a yes to the others.</p>
+  <p>It does not ask before it sends a question you type in the help chat, or the column names of a file you import. Do not type personal data there.</p>
+
+  <h3>Voice log</h3>
   <p>The voice log lets you say a sale, a purchase, an expense or a cash-on-delivery order out loud instead of typing it. It uses the microphone only after you tap the mic button, and only while the recording runs. The recording is stopped automatically after about 20 seconds. Ribh never listens in the background.</p>
   <ul>
     <li><strong>What is sent:</strong> the audio clip (up to about 20 seconds, compressed), your language, and, for a sale, purchase or expense, the names of up to 60 of your products (never their prices) so that what you say can be matched to your stock. For a spoken order, no product names are sent, only the names of up to 30 of your couriers. If you say them, the clip contains a customer's first name, phone number and city, and the courier.</li>
@@ -93,7 +104,7 @@
     <li><strong>Retention:</strong> our server does not store the audio. It is held in memory for the length of the request and dropped. No file, table or log line of ours contains it. The phone deletes its own temporary copy as soon as the call ends. The draft you save is stored like any other sale, expense or order (sections 2 and 3). We keep a count of voice requests per account and day to apply your plan's limit.</li>
     <li><strong>Google's own retention:</strong> Google may keep requests for a short time under its own terms, for example to detect abuse. We have not set that period and have not confirmed it.</li>
   </ul>
-  <h3>Photo studio (version 1.1.5)</h3>
+  <h3>Photo studio</h3>
   <p>The photo studio turns a photo of a product into a clean shop photo. The first time you use it, the app tells you that the photo is sent to Google Gemini and asks you to agree.</p>
   <ul>
     <li><strong>What is sent:</strong> one photo you pick or take, reduced on your phone to at most 1280 pixels on its longest side with its location and other metadata removed, and the style you chose. Our server removes any remaining metadata again. No text you type reaches the prompt.</li>
@@ -104,7 +115,7 @@
   <h3>Your control and deleting</h3>
   <p>Both features are optional. Nothing is recorded or sent unless you tap the mic or send a photo to the studio, and you can refuse the microphone permission in your phone settings (the rest of the app keeps working). Because we do not keep the audio or the studio photos, there is nothing of them to delete on our side. To delete what you saved from them (a sale, an order, a customer) delete the record in the app, or delete your account as described in section 15. Clips and photos already processed by Google fall under Google's retention above. We cannot see or delete them.</p>
 
-  <p>Pasted messages and chat screenshots can contain your customers' names, phone numbers and cities. The app asks for your agreement the first time you send a photo or screenshot, and remembers your answer unless you clear the box. It also asks the first time you use the voice log or the photo studio. It does not ask before it sends typed help questions, pasted message text, CSV column names, the daily tip or Ask Ribh.</p>
+  <p>Pasted messages and chat screenshots can contain your customers' names, phone numbers and cities. Send only what you have the right to share.</p>
   <p>Our code does not save the content you send or Gemini's answers in our database. It saves a count of requests per account, day, feature and plan, and a daily count of photo searches per account to limit abuse. Our server logs (for example error logs) can hold short pieces of request data, such as an invited email address, an account ID, or up to a few hundred characters of a Gemini reply when the reply cannot be read. How long Google keeps this content, and where Google processes it, is set by Google. We have not confirmed those details.</p>
 
   <h2>8. Lookups, WhatsApp and sharing</h2>
@@ -115,16 +126,16 @@
   </ul>
 
   <h2>9. Free-month codes, trials and invites</h2>
-  <p>In the iPhone app, from version 1.1.3, when you open the Invite screen, start the Expert trial (14 days from version 1.1.4, 7 days in 1.1.3) or redeem a code, the app proves to our server that the request comes from a genuine device. It sends your platform, a device identifier, and a check from Apple (App Attest and DeviceCheck). Our server verifies this with Apple. Android version 1.1.1 does not do this. Android from version 1.1.4 does the same check using Google Play Integrity.</p>
+  <p>When you start the Expert trial (14 days), or when an invite reward has to be checked, the app proves to our server that the request comes from a genuine device. It sends your platform, a device identifier, and a check: from Apple on iPhone (App Attest and DeviceCheck), from Google on Android (Play Integrity). Our server verifies it with Apple or Google. When you open the Invite screen, the app sends the platform and the device identifier without this check.</p>
   <p>Our server stores scrambled (hashed) versions of the device identifier, your IP address and your email address, the App Attest public key, and the account IDs involved. This is used to stop one person claiming several free months or referral rewards. We have not set an expiry for these records.</p>
 
   <h2>10. Emails we send</h2>
-  <p>We send sign-in codes, confirmation and password reset emails, and team invitations from hello@ribh.ma. They are sent through Resend, which receives the recipient address and the message. We have also sent a one-time email, through Resend, to people who had signed up with an email and stopped using the app. If you write to contact@ribh.ma, we receive your address and your message.</p>
+  <p>We send sign-in codes, confirmation and password reset emails, team invitations, and a message when a plan starts or is cancelled, from hello@ribh.ma. They are sent through Resend, which receives the recipient address and the message. We have also sent a one-time email, through Resend, to people who had signed up with an email and stopped using the app. If you write to contact@ribh.ma, or to our WhatsApp support, we receive your address or your number, and your message.</p>
 
   <h2>11. Phone permissions</h2>
   <ul>
     <li><strong>Camera:</strong> to scan barcodes and photograph products. The app can be installed on Android phones that have no camera.</li>
-    <li><strong>Microphone:</strong> asked the first time you tap the mic in the voice log (version 1.1.5), to record the short clip you speak. It is used only while you record. iPhone shows: "Ribh listens when you tap the mic to log a sale, a purchase or a cost by voice. Ribh does not keep the clip." On Android the app declares the record audio permission. The app works without it, and the microphone is not required to install.</li>
+    <li><strong>Microphone:</strong> asked the first time you tap the mic, to record the short clip you speak. It is used only while you record. iPhone shows: "Ribh listens when you tap the mic to log a sale, a purchase or a cost by voice. Ribh does not keep the clip." On Android the app declares the record audio permission. The app works without it, and the microphone is not required to install.</li>
     <li><strong>Photo library (iPhone):</strong> to attach photos to items, and to save studio photos when you choose to. Android uses the system picker.</li>
     <li><strong>Notifications:</strong> asked after your first sale, for evening profit reminders. On Android the app also uses the "receive boot completed" permission to restore those reminders after a restart.</li>
     <li><strong>Internet:</strong> for sync, sign-in, AI features, purchases and lookups.</li>
@@ -135,18 +146,18 @@
   <h2>12. Who receives data</h2>
   <ul>
     <li><strong>Supabase:</strong> sign-in (including the IP address of sign-in sessions), your synced business data, profile, devices, our events table, purchase logs and AI request counts. Why: to run your account and backup.</li>
-    <li><strong>Google Firebase Analytics:</strong> the events in section 5 (counts and labels only, from version 1.1.4). Why: product analytics.</li>
+    <li><strong>Google Firebase Analytics:</strong> the events in section 5 (counts and labels only). Why: product analytics.</li>
     <li><strong>Sentry:</strong> crash and error reports. Why: to find and fix crashes.</li>
     <li><strong>RevenueCat:</strong> purchase and plan data. Why: to unlock the right plan.</li>
     <li><strong>Google Gemini, through our server, as our processor:</strong> the AI content in section 7, including voice clips (with customer name, phone, city and courier if you say them) and studio photos. Why: to run the AI features.</li>
-    <li><strong>Apple and Google:</strong> payments and receipts; Apple App Attest and DeviceCheck, and Google Play Integrity, for the checks in section 9; Google sign-in.</li>
+    <li><strong>Apple and Google:</strong> payments and receipts; Apple App Attest and DeviceCheck, and Google Play Integrity, for the checks in section 9; Google sign-in and Sign in with Apple.</li>
     <li><strong>Resend:</strong> email addresses and email content. Why: to deliver our emails.</li>
     <li><strong>Open Food Facts and the photo catalogues in section 8:</strong> barcodes or product names. Why: to fill in product names and pictures.</li>
     <li><strong>Paddle:</strong> merchant of record for web plan payments, if you buy on ribh.ma (name, email, country and payment details, handled by Paddle).</li>
   </ul>
 
   <h2>13. Where data is processed</h2>
-  <p>Our database and sign-in service run in Frankfurt, Germany (EU). Sentry reports go to Sentry's German region. We have not confirmed where Google (Firebase and Gemini), RevenueCat, Resend and the lookup services process data, or where our server functions run. Some of them may process data outside the EU and Morocco.</p>
+  <p>Our database and sign-in service run in Frankfurt, Germany (EU). Sentry reports go to Sentry's German region. We have not confirmed where Google (Firebase and Gemini), RevenueCat, Resend and the lookup services process data, or where our server functions run. Some of them may process data outside your country and outside the EU.</p>
 
   <h2>14. How long we keep data</h2>
   <ul>
@@ -162,7 +173,7 @@
 
   <h2 id="deletion">15. Data deletion</h2>
   <p>The message in the app says "all your cloud data". The list below is the full picture, including what is not deleted.</p>
-  <p>To delete your account, sign in, then go to Settings, then Account, then Delete account. This deletes your sign-in account, your profile, the shops you own and all their data, and your device records and AI request counts from our database.</p>
+  <p>To delete your account, sign in, then go to Settings, then Account, then Delete account. This deletes your sign-in account, your profile, the shops you own and all their data, your device records and AI request counts, and the Apple token of section 3, from our database. If you signed in with Apple, we also ask Apple to end Ribh's access to your account.</p>
   <p>What is not deleted:</p>
   <ul>
     <li>If you own a shop with team members, deletion is refused unless the shop has a co-owner. If it has one, ownership passes to the co-owner and the shop stays. If deletion fails, contact us.</li>
@@ -174,12 +185,12 @@
     <li>Voice clips and studio photos held by Google fall under Google's own retention. We cannot see or delete them.</li>
     <li>Local data on your phone stays until you uninstall the app.</li>
     <li>Backups kept by our hosting provider may still hold your data for some time.</li>
-    <li>Your Apple or Google subscription is not cancelled. Cancel it in your store account. If you have a web plan, deletion may cancel it.</li>
+    <li>Your Apple or Google subscription is not cancelled. Cancel it in your store account. A plan paid on ribh.ma is cancelled at once, before the account is deleted; if we cannot cancel it, the deletion stops and nothing is deleted.</li>
   </ul>
   <p>You can also email contact@ribh.ma and ask us to delete your data. We can ask RevenueCat to remove its record. Firebase and Sentry data is not linked to your account, so we cannot find it to delete it.</p>
 
   <h2>16. Your rights</h2>
-  <p>Under Moroccan Law 09-08 and, if you are in the EU or EEA, the GDPR, you may have the right to access, correct or delete your personal data, to object to how it is used, and to get a copy of it. You can edit your records in the app and export them as CSV or text files. If you have no account yet, exporting asks you to sign in first. To use any right, email <a href="mailto:contact@ribh.ma">contact@ribh.ma</a> from the address on your account. Events in our own table carry a random install ID that is not linked to your account in our database, so we cannot find them by your email and may not be able to delete them. The same goes for data that Firebase and Sentry hold. If you are in the EU or EEA you may also complain to your local data protection authority.</p>
+  <p>Depending on the law where you live (for example the GDPR in the EU and EEA, or the personal data protection law of your country), you may have the right to access, correct or delete your personal data, to object to how it is used, and to get a copy of it. You can edit your records in the app and export them as CSV or text files. If you have no account yet, exporting asks you to sign in first. To use any right, email <a href="mailto:contact@ribh.ma">contact@ribh.ma</a> from the address on your account. Events in our own table carry a random install ID that is not linked to your account in our database, so we cannot find them by your email and may not be able to delete them. The same goes for data that Firebase and Sentry hold. You may also complain to the data protection authority of your country.</p>
 
   <h2>17. Children</h2>
   <p>Ribh is a business tool and is not directed at children under 13. We do not knowingly collect data from children. Analytics run for every user and we do not know the age of a user. If you believe a child has given us data, contact us.</p>
